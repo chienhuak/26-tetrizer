@@ -5,6 +5,24 @@
 
 ---
 
+[QUESTION] 是否需要有管理員?
+[ANS] 有兩種做法：
+
+  方案 A：isAdmin boolean（簡單旗標）
+  t_user: id, username, ..., is_admin BOOLEAN
+  - ✅ 實作簡單，開發快
+  - ✅ 適合「只有一種超級管理員」的場景
+  - ❌ 未來無法細分「系統管理員 vs 群組管理員」
+
+  方案 B：系統層 Role（跟 Issue 角色分開）
+  t_user_system_role: user_id, system_role (SUPERUSER / USER)
+  - ✅ 符合你正在學的 RBAC 架構
+  - ✅ 未來可擴充（加 GROUP_ADMIN 等）
+  - ✅ 與 Issue 層角色邏輯一致，好理解
+  - ❌ 多一張 table
+
+---
+
 ## 一、模組職責
 
 | 子模組 | 說明 |
